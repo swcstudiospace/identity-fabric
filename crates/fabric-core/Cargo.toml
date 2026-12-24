@@ -1,0 +1,12 @@
+[package]
+name = "fabric-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+# R-2 (settled 2026-12-25): Biscuit is the token format — spec v3.3,
+# biscuit-auth v6. Declared from the start; mint/verify land in W2.
+biscuit-auth = "6"
