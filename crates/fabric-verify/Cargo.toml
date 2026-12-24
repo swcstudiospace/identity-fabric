@@ -8,3 +8,4 @@ license.workspace = true
 fabric-core = { path = "../fabric-core" }
 serde.workspace = true
 serde_json.workspace = true
+hex.workspace = true

@@ -25,6 +25,9 @@
 //! — names, booleans and paths only, exactly as the census produces.
 
 use fabric_core::{KeyStatus, PrincipalId, PrincipalKind, ScopeCeiling};
+
+mod w2;
+use fabric_issuer::MintRequest;
 use fabric_registry::store::NewPrincipal;
 use fabric_registry::RegistryStore;
 use std::str::FromStr;
@@ -58,6 +61,12 @@ async fn main() {
 
 async fn run(args: &[String]) -> Result<(), String> {
     let cmd = args.first().map(|s| s.as_str()).unwrap_or("");
+    if cmd == "vectors" {
+        // Conformance vector generation (D-W2-1): fixed TEST keys, no
+        // database, self-checked against the reference verifier.
+        println!("{}", w2::gen_vectors()?);
+        return Ok(());
+    }
     let store = RegistryStore::connect(&env_url()?)
         .await
         .map_err(|e| e.to_string())?;
@@ -203,8 +212,70 @@ async fn run(args: &[String]) -> Result<(), String> {
             println!("census-import registered={} principals_total={}", registered, total);
             Ok(())
         }
+        "root-pin" => {
+            let pubkey = flag(args, "--pubkey").ok_or("--pubkey is required")?;
+            println!("{}", w2::root_pin(&store, &pubkey).await?);
+            Ok(())
+        }
+        "opkey" => {
+            let sub = args.get(1).map(|s| s.as_str()).unwrap_or("");
+            match sub {
+                "generate" => {
+                    let out = flag(args, "--out")
+                        .unwrap_or_else(|| "/var/lib/identity-fabric/opkey.key".to_string());
+                    let days = flag(args, "--valid-days")
+                        .and_then(|v| v.parse::<i64>().ok())
+                        .unwrap_or(7);
+                    println!("{}", w2::opkey_generate(&store, &out, days).await?);
+                    Ok(())
+                }
+                "payload" => {
+                    let fp = flag(args, "--fingerprint").ok_or("--fingerprint is required")?;
+                    println!("{}", w2::opkey_payload(&store, &fp).await?);
+                    Ok(())
+                }
+                "certify" => {
+                    let fp = flag(args, "--fingerprint").ok_or("--fingerprint is required")?;
+                    let cert = flag(args, "--cert").ok_or("--cert is required")?;
+                    println!("{}", w2::opkey_certify(&store, &fp, &cert).await?);
+                    Ok(())
+                }
+                _ => Err("usage: fabric opkey <generate|payload|certify> ...".to_string()),
+            }
+        }
+        "key-record" => {
+            let principal = flag(args, "--principal").ok_or("--principal is required")?;
+            let pubkey = flag(args, "--pubkey").ok_or("--pubkey is required")?;
+            println!("{}", w2::key_record(&store, &principal, &pubkey).await?);
+            Ok(())
+        }
+        "mint" => {
+            let principal = flag(args, "--principal").ok_or("--principal is required")?;
+            let surface = flag(args, "--surface").ok_or("--surface is required")?;
+            let ops = flag(args, "--ops")
+                .ok_or("--ops is required")?
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect::<Vec<_>>();
+            let ttl = flag(args, "--ttl")
+                .and_then(|v| v.parse::<i64>().ok())
+                .ok_or("--ttl (seconds) is required")?;
+            let key_file = flag(args, "--key-file")
+                .or_else(|| std::env::var("FABRIC_OPKEY_FILE").ok())
+                .unwrap_or_else(|| "/var/lib/identity-fabric/opkey.key".to_string());
+            let req = MintRequest {
+                surface,
+                ops,
+                ttl_s: ttl,
+                task: flag(args, "--task"),
+            };
+            // stdout is the credential channel: print nothing else.
+            println!("{}", w2::mint(&store, &principal, req, &key_file).await?);
+            Ok(())
+        }
         _ => Err(
-            "usage: fabric <register|list|status|census-import> ...".to_string(),
+            "usage: fabric <register|list|status|census-import|vectors|root-pin|opkey|key-record|mint> ...".to_string(),
         ),
     }
 }

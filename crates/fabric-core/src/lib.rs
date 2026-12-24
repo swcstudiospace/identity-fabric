@@ -1,4 +1,6 @@
-//! fabric-core — types only. No I/O, no keys, no crypto operations.
+//! fabric-core — types and public-data formats. No I/O, no private
+//! keys, no signing: the only cryptography here is *verification* of
+//! signatures over public payloads (`cert` module, W2-DESIGN §5).
 //!
 //! The fabric's vocabulary: principal identifiers (`did:key`), principal
 //! kinds and statuses, scope ceilings with the restate-or-diminish subset
@@ -14,6 +16,8 @@ pub const TOKEN_FORMAT: &str = "biscuit-spec-3.3";
 
 /// Re-export so consumers pin the same biscuit-auth major version.
 pub use biscuit_auth;
+
+pub mod cert;
 
 /// A principal identifier: a `did:key` (the public key, encoded) once the
 /// principal's key is recorded, or the provisional

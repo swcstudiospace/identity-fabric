@@ -1,0 +1,427 @@
+{
+  "cases": [
+    {
+      "expect": {
+        "operations": [
+          "corpus_ingest",
+          "corpus_status"
+        ],
+        "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+        "surface": "corpus",
+        "verdict": "accept"
+      },
+      "kind": "token",
+      "name": "valid",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "expired",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "expired",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767226501,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767226471,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "surface-mismatch",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "wrong-surface",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "omp"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "operation-not-granted",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "operation-not-granted",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "operator_admin",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "scope-widens-ceiling",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "widened-scope",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtcCCuwBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg5vcGVyYXRvcl9hZG1pbgoDZXhwCgF0GAMiCgoICIAIEgMYgQgiCgoICIIIEgMYgwgiCgoICIQIEgMYhQgiCgoICIQIEgMYhggiDQoLCIcIEgYQhPnWygYyKAomCgIIGxIHCAUSAwiICBoXCgUKAwiICAoICgYghPnWygYKBBoCCAASJAgAEiDWmNeQkMBOWxz8QOLOhohYEN4CSxHMwAbtphqMLurGPRpAMrudvWBU85s3LYFyN2A-7RDqOiHSyFYuw_JOIJ7DwfXcQgOpbgiXQPznMsgpKUSyxkczmroByYpMH2_bZtSzCCIiCiDYI3g1NZM2uDJZh8TJ_X54KibedOZswo8bdvYAl0rA8A==",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "credential-revoked",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "revoked-id",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [
+          "4f8751056e68ed5055e03d9de00d8fcc5956eb18637093955b1942862fa4df62c3d17960727e0ca839884f82198b3b433807027f175952f0a09f2b4e5c0e0003"
+        ],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "snapshot-stale",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "stale-snapshot",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767222060,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "principal-not-active",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "suspended-principal",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "suspended"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "principal-unknown",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "unknown-principal",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwgSBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "reason": "token-signature-invalid",
+        "verdict": "refuse"
+      },
+      "kind": "token",
+      "name": "bad-signature",
+      "request": {
+        "max_snapshot_age_s": 300,
+        "now_unix": 1767225660,
+        "operation": "corpus_ingest",
+        "surface": "corpus"
+      },
+      "token": "EtYCCusBCglwcmluY2lwYWwKOGRpZDprZXk6ejZNa2ttZ0pXQmE5ZFc5M2VYZXhXdkdnc3lzZ1dLa21yWW9VVFpWeVJySmNBanY3CgdzdXJmYWNlCgZjb3JwdXMKAm9wCg1jb3JwdXNfaW5nZXN0Cg1jb3JwdXNfc3RhdHVzCgNleHAKAXQYAyIKCggIgAgSAxiBCCIKCggIgggSAxiDCCIKCggIhAgSAxiFCCIKCggIhAgSAxiGCCINCgsIhwASBhCE-dbKBjIoCiYKAggbEgcIBRIDCIgIGhcKBQoDCIgICggKBiCE-dbKBgoEGgIIABIkCAASICdF_wrtXZfFV_3Qpr4GDyQjV_MJJKBQdNeCzp35n_NoGkBPh1EFbmjtUFXgPZ3gDY_MWVbrGGNwk5VbGUKGL6TfYsPReWByfgyoOYhPghmLO0M4BwJ_F1lS8KCfK05cDgADIiIKIGDMzKmPwQcLZtfFZ9jHR3R2emplZSePeUTrYh-bDf2c",
+      "view": {
+        "principals": [
+          {
+            "principal_id": "did:key:z6MkkmgJWBa9dW93eXexWvGgsysgWKkmrYoUTZVyRrJcAjv7",
+            "scope_ceiling": {
+              "limits": {},
+              "operations": [
+                "corpus_ingest",
+                "corpus_status"
+              ],
+              "surfaces": [
+                "corpus"
+              ]
+            },
+            "status": "active"
+          }
+        ],
+        "revoked_credential_ids": [],
+        "snapshot_issued_at_unix": 1767225630,
+        "snapshot_version": 1
+      }
+    },
+    {
+      "expect": {
+        "verdict": "accept"
+      },
+      "kind": "cert",
+      "name": "cert-valid",
+      "payload": {
+        "domain": "identity-fabric/opkey-cert/v1",
+        "expires_at": "2026-01-08T00:00:00Z",
+        "not_before": "2026-01-01T00:00:00Z",
+        "op_fingerprint": "544e62cee8033709e389e5b2755343d0d0fa8c4850215cfb6331717e80d1aea3",
+        "op_pubkey": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=",
+        "purposes": [
+          "snapshot-signing",
+          "biscuit-root"
+        ],
+        "root_fingerprint": "0d8c08e5ae2cfefe17e08ce9e1381850deb66891231be73fb5db1d7704ee6569",
+        "v": 1
+      },
+      "root_public_key_b64": "LLyWalHoJbPe4x84JHGbRJn253rxUv0jcDA90iQWz8k=",
+      "signature_b64": "LrBwH7Hm1eTX6xoVOSDYtg59fDi3J7QgwijwtGuT5Ak/HFF+1mvyyyn8ulMKSHHlAvniQ0PMhgsN8+aH3LDYCA=="
+    },
+    {
+      "expect": {
+        "verdict": "refuse"
+      },
+      "kind": "cert",
+      "name": "cert-tampered-payload",
+      "payload": {
+        "domain": "identity-fabric/opkey-cert/v1",
+        "expires_at": "2026-01-31T00:00:00Z",
+        "not_before": "2026-01-01T00:00:00Z",
+        "op_fingerprint": "544e62cee8033709e389e5b2755343d0d0fa8c4850215cfb6331717e80d1aea3",
+        "op_pubkey": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=",
+        "purposes": [
+          "snapshot-signing",
+          "biscuit-root"
+        ],
+        "root_fingerprint": "0d8c08e5ae2cfefe17e08ce9e1381850deb66891231be73fb5db1d7704ee6569",
+        "v": 1
+      },
+      "root_public_key_b64": "LLyWalHoJbPe4x84JHGbRJn253rxUv0jcDA90iQWz8k=",
+      "signature_b64": "LrBwH7Hm1eTX6xoVOSDYtg59fDi3J7QgwijwtGuT5Ak/HFF+1mvyyyn8ulMKSHHlAvniQ0PMhgsN8+aH3LDYCA=="
+    },
+    {
+      "expect": {
+        "verdict": "refuse"
+      },
+      "kind": "cert",
+      "name": "cert-wrong-root",
+      "payload": {
+        "domain": "identity-fabric/opkey-cert/v1",
+        "expires_at": "2026-01-08T00:00:00Z",
+        "not_before": "2026-01-01T00:00:00Z",
+        "op_fingerprint": "544e62cee8033709e389e5b2755343d0d0fa8c4850215cfb6331717e80d1aea3",
+        "op_pubkey": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=",
+        "purposes": [
+          "snapshot-signing",
+          "biscuit-root"
+        ],
+        "root_fingerprint": "0d8c08e5ae2cfefe17e08ce9e1381850deb66891231be73fb5db1d7704ee6569",
+        "v": 1
+      },
+      "root_public_key_b64": "Xd4A9GlIqlEikqM1yTYI/lhrho5U1HZc5683NXd7Vmg=",
+      "signature_b64": "LrBwH7Hm1eTX6xoVOSDYtg59fDi3J7QgwijwtGuT5Ak/HFF+1mvyyyn8ulMKSHHlAvniQ0PMhgsN8+aH3LDYCA=="
+    }
+  ],
+  "format": "identity-fabric/conformance-v1",
+  "generated_by": "fabric vectors (Rust reference implementation, W2-DESIGN D-W2-1)",
+  "operational_public_key_b64": "vGmU3GcpAz8BFYZp/eXEG82WkHS3CEGINgtbFhtOvYQ=",
+  "t0_unix": 1767225600,
+  "warning": "All keys in this file are fixed TEST keys (seeds are constants in fabric-cli). They are worthless and must never be pinned as estate trust material."
+}

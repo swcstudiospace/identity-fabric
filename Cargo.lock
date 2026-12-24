@@ -204,6 +204,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bs58"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf88ba1141d185c399bee5288d850d63b8369520c1eafc32a0430b5b6c287bf4"
+dependencies = [
+ "tinyvec",
+]
+
+[[package]]
 name = "byteorder"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -500,8 +509,12 @@ dependencies = [
 name = "fabric-cli"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "fabric-core",
+ "fabric-issuer",
  "fabric-registry",
+ "fabric-verify",
+ "hex",
  "serde",
  "serde_json",
  "tokio",
@@ -511,9 +524,15 @@ dependencies = [
 name = "fabric-core"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "biscuit-auth",
+ "bs58",
+ "ed25519-dalek",
+ "hex",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -522,6 +541,8 @@ version = "0.1.0"
 dependencies = [
  "fabric-core",
  "fabric-registry",
+ "fabric-verify",
+ "hex",
  "serde",
  "serde_json",
  "tokio",
@@ -543,6 +564,7 @@ name = "fabric-verify"
 version = "0.1.0"
 dependencies = [
  "fabric-core",
+ "hex",
  "serde",
  "serde_json",
 ]
@@ -552,6 +574,7 @@ name = "fabricd"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "fabric-core",
  "fabric-issuer",
  "fabric-registry",

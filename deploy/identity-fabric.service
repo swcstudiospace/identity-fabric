@@ -1,6 +1,6 @@
 # identity-fabric — fabricd (principal registry + issuer + revocation snapshots)
-# SKETCH (W1): the unit shape is fixed here; first activation lands with
-# the W2 deploy window. The service binds loopback + tailnet only.
+# Activated at W2 S2 (2026-12-25). The service binds loopback only;
+# consumers reach it on this host or through the tailnet by name.
 [Unit]
 Description=Identity & Capability Fabric (fabricd)
 After=network-online.target docker.service
@@ -11,13 +11,18 @@ Type=simple
 User=fabric
 Group=fabric
 WorkingDirectory=/home/administrator/src/repos/identity-fabric
-# FABRIC_DATABASE_URL lives in this file (root-owned, 0600): the service's
-# designated runtime home for its one connection string — never in the
-# repo, never in a transcript.
+# FABRIC_DATABASE_URL lives in this file (root-owned, 0600):
+# /etc/identity-fabric/fabric.env — the designated runtime home for
+# its one connection string — never in the repo, never in a transcript.
 EnvironmentFile=/etc/identity-fabric/fabric.env
+Environment=FABRIC_OPKEY_FILE=/var/lib/identity-fabric/opkey.key
+Environment=FABRIC_MINT_SOCK=/run/identity-fabric/mint.sock
+Environment=FABRIC_MINT_BINDINGS=/etc/identity-fabric/mint-bindings.json
 ExecStart=/home/administrator/src/repos/identity-fabric/target/release/fabricd --bind 127.0.0.1:7460
 Restart=on-failure
 RestartSec=5
+RuntimeDirectory=identity-fabric
+RuntimeDirectoryMode=0750
 ProtectSystem=strict
 PrivateTmp=true
 NoNewPrivileges=true

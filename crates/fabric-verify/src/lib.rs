@@ -9,6 +9,9 @@
 
 use fabric_core::{Principal, PrincipalStatus, ScopeCeiling};
 
+pub mod verify;
+pub use verify::{verify_credential, PrincipalView, RegistryView, VerifiedCredential, VerificationRequest};
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum VerificationRefusal {
     /// Principal is suspended or retired in the registry.
@@ -16,6 +19,53 @@ pub enum VerificationRefusal {
     /// The presented scope widens the principal's ceiling — a widening
     /// delegation is invalid, full stop (plan §3.1).
     ScopeWidensCeiling,
+    /// The token did not parse, or its signature chain did not verify
+    /// against the certified operational key. (One class on purpose: a
+    /// token that does not parse has no valid signature chain either,
+    /// and both fail at the same gate.)
+    SignatureInvalid(String),
+    /// A required fact (principal / surface / op / exp / revocation
+    /// identifiers) is absent or malformed in the token.
+    MissingFacts(String),
+    /// The credential's own expiry has passed at the evaluation
+    /// instant.
+    Expired,
+    /// The token's Datalog checks failed for a reason other than
+    /// expiry (a foreign token's checks land here).
+    ChecksFailed(String),
+    /// The token names a principal the registry view does not know.
+    PrincipalUnknown,
+    /// A revocation identifier of this credential is in the view's
+    /// revoked set.
+    CredentialRevoked,
+    /// The token's surface is not the surface it was presented to.
+    SurfaceMismatch,
+    /// The attempted operation is not among the token's granted ops.
+    OperationNotGranted,
+    /// The registry view is older than the caller's staleness bound
+    /// (or implausibly future-dated): fail closed (§8.2).
+    SnapshotStale,
+}
+
+impl VerificationRefusal {
+    /// Stable wire name for audit records and the conformance vector
+    /// suite — every verifier implementation emits these exact codes
+    /// (W2-DESIGN §8.4 / D-W2-1).
+    pub fn reason_code(&self) -> &'static str {
+        match self {
+            VerificationRefusal::PrincipalNotActive(_) => "principal-not-active",
+            VerificationRefusal::ScopeWidensCeiling => "scope-widens-ceiling",
+            VerificationRefusal::SignatureInvalid(_) => "token-signature-invalid",
+            VerificationRefusal::MissingFacts(_) => "missing-facts",
+            VerificationRefusal::Expired => "expired",
+            VerificationRefusal::ChecksFailed(_) => "checks-failed",
+            VerificationRefusal::PrincipalUnknown => "principal-unknown",
+            VerificationRefusal::CredentialRevoked => "credential-revoked",
+            VerificationRefusal::SurfaceMismatch => "surface-mismatch",
+            VerificationRefusal::OperationNotGranted => "operation-not-granted",
+            VerificationRefusal::SnapshotStale => "snapshot-stale",
+        }
+    }
 }
 
 impl std::fmt::Display for VerificationRefusal {
@@ -26,6 +76,23 @@ impl std::fmt::Display for VerificationRefusal {
             }
             VerificationRefusal::ScopeWidensCeiling => {
                 write!(f, "presented scope widens the principal's ceiling")
+            }
+            VerificationRefusal::SignatureInvalid(m) => {
+                write!(f, "token signature invalid: {m}")
+            }
+            VerificationRefusal::MissingFacts(m) => write!(f, "missing facts: {m}"),
+            VerificationRefusal::Expired => write!(f, "credential expired"),
+            VerificationRefusal::ChecksFailed(m) => write!(f, "datalog checks failed: {m}"),
+            VerificationRefusal::PrincipalUnknown => write!(f, "principal unknown to registry"),
+            VerificationRefusal::CredentialRevoked => write!(f, "credential revoked"),
+            VerificationRefusal::SurfaceMismatch => {
+                write!(f, "token surface does not match the presented surface")
+            }
+            VerificationRefusal::OperationNotGranted => {
+                write!(f, "operation not granted by this credential")
+            }
+            VerificationRefusal::SnapshotStale => {
+                write!(f, "registry snapshot stale beyond the fail-closed bound")
             }
         }
     }
